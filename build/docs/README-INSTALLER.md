@@ -33,12 +33,14 @@ The workflows use these existing self-hosted labels:
 | Windows ARM64 | self-hosted, Windows, ARM64 | Zig 0.17.0 or 0.16.0 on PATH |
 | Apple platforms | self-hosted, macOS, ARM64 | Selected Xcode, Rosetta for Intel test execution; Apple signing setup |
 
-Actions select Go **1.26.2** and GoReleaser **2.15.4**. Linux and Apple select
+Actions select Go **1.26.2** and GoReleaser **2.15.4**. Linux selects
 Python **3.13.14**. Windows jobs accept any **3.13.x** patch and select a
 preinstalled, all-users 64-bit Python from
 `C:\Program Files\Python313\python.exe` or
 `C:\Program Files\Python313-arm64\python.exe`; they never invoke `setup-python` or
-install/repair Python during a build. Linux and Apple retain `setup-python`.
+install/repair Python during a build. Linux retains `setup-python`. Apple jobs
+use an installed **64-bit Python 3.10 or newer**, without an exact minor or patch
+pin, and never download or install Python. See [Apple Python selection](README-APPLE.md#python-runtime).
 Fyne packaging uses **1.7.3**, with the checked-in iPhone compatibility patch.
 System compiler/mobile prerequisites are not installed by builds. See
 [Windows Python installation](#windows-python-installation) and [Apple setup](README-APPLE.md).

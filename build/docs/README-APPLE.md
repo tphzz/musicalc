@@ -5,6 +5,36 @@ Use the runner account on the Apple Silicon Mac. Workflows select
 iPhone builds target **iOS 15+** and require **Xcode 26+ / iOS 26 SDK+** for current
 App Store Connect uploads.
 
+## Python runtime
+
+Both Apple jobs use an installed **64-bit Python 3.10 or newer**. There is no
+exact minor or patch pin. The build-helper tests use `pathlib.Path.write_text`'s
+`newline` option, which requires Python 3.10.
+
+[use-system-python-macos.sh](../scripts/use-system-python-macos.sh) selects the
+Python.org framework's current interpreter at
+`/Library/Frameworks/Python.framework/Versions/Current/bin/python3` when executable;
+otherwise it selects `python3` from the runner's PATH. It probes the selected
+runtime in isolated mode, checks its version and bitness, logs the actual version
+and executable, and appends its directory to `GITHUB_PATH` for subsequent steps.
+A broken or unsupported selected runtime fails before building; it does not
+silently substitute another interpreter. An optional explicit `python3` path can
+be passed to the helper for manual validation.
+
+Python must already be available to the runner account. Python selection does not
+run `setup-python`, download Python, invoke installers, or request `sudo`. Provision
+or repair Python separately while runners are idle if the check fails. The
+[official macOS installation guide](https://docs.python.org/3.13/using/mac.html#installation-steps)
+describes the shared framework installation. Existing compatible installations
+need no change. Check from a public checkout as the runner account:
+
+~~~bash
+bash build/scripts/use-system-python-macos.sh
+~~~
+
+For manual packaging, put the same selected interpreter's directory on PATH;
+`GITHUB_PATH` only changes subsequent Actions steps.
+
 ## Repository checkout for manual commands
 
 Automated builds use the scripts from the workflow's own
