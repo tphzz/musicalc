@@ -41,7 +41,7 @@ preinstalled, all-users 64-bit Python from
 install/repair Python during a build. Linux retains `setup-python`. Apple jobs
 use an installed **64-bit Python 3.10 or newer**, without an exact minor or patch
 pin, and never download or install Python. See [Apple Python selection](README-APPLE.md#python-runtime).
-Fyne packaging uses **1.7.3**, with the checked-in iPhone compatibility patch.
+Fyne packaging uses **1.7.5**, with the checked-in iPhone compatibility patch.
 System compiler/mobile prerequisites are not installed by builds. See
 [Windows Python installation](#windows-python-installation) and [Apple setup](README-APPLE.md).
 

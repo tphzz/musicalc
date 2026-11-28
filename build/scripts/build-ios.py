@@ -51,6 +51,14 @@ def verify_bundle(info, profile, entitlements, bundle, team, version, build):
             raise ValueError(f"Unexpected iPhone bundle field: {key}")
     if int(str(info.get("DTSDKName", "")).removeprefix("iphoneos").split(".")[0] or "0") < 26:
         raise ValueError("App must be built with iOS 26 SDK or newer")
+    manifest = info.get("UIApplicationSceneManifest")
+    configurations = manifest.get("UISceneConfigurations") if isinstance(manifest, dict) else None
+    scenes = configurations.get("UIWindowSceneSessionRoleApplication") if isinstance(configurations, dict) else None
+    if not isinstance(scenes, list) or not any(
+        isinstance(scene, dict) and scene.get("UISceneDelegateClassName") == "GoAppSceneDelegate"
+        for scene in scenes
+    ):
+        raise ValueError("Expected iPhone scene lifecycle manifest with GoAppSceneDelegate")
     if profile.get("TeamIdentifier") != [team]:
         raise ValueError("Provisioning profile team does not match configuration")
     expiry = profile.get("ExpirationDate")

@@ -21,7 +21,7 @@ jobs:
         with:
           go-version: "1.26.2"
       - name: Install pinned Fyne packaging CLI
-        run: go install fyne.io/tools/cmd/fyne@v1.7.3
+        run: go install fyne.io/tools/cmd/fyne@v1.7.5
       - name: Build and verify Android APK
         shell: powershell
         run: ./build/scripts/build-android.ps1

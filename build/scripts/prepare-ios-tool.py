@@ -9,9 +9,9 @@ import tempfile
 from version import ROOT
 
 MODULE = "fyne.io/tools"
-VERSION = "v1.7.3"
-COMMIT = "c4bd04319042bf4ea9db2e529b8d53f93131c803"
-MODULE_SUM = "h1:wd3Ywi1zkHDB1whmZAq+xSUXXyJLo3pKrcoPopb7vGw="
+VERSION = "v1.7.5"
+COMMIT = "45f9339df32c94bbab3cfa4309ccad81c63f6da0"
+MODULE_SUM = "h1:fGut2i6tOj7Mot7h21aQfdLUd1/pUtZQUhIxDUBy2Os="
 
 download = json.loads(subprocess.check_output(
     ["go", "mod", "download", "-json", MODULE + "@" + VERSION], text=True))

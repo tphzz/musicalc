@@ -1,28 +1,17 @@
---- a/cmd/fyne/internal/mobile/build.go
-+++ b/cmd/fyne/internal/mobile/build.go
-@@ -275,7 +275,7 @@
- 	cmd.Flag.StringVar(&buildLdflags, "ldflags", "", "")
- 	cmd.Flag.StringVar(&buildTarget, "os", "android", "")
- 	cmd.Flag.StringVar(&buildBundleID, "bundleid", "", "")
--	cmd.Flag.StringVar(&buildIOSVersion, "iosversion", "7.0", "")
-+	cmd.Flag.StringVar(&buildIOSVersion, "iosversion", "15.0", "")
- 	cmd.Flag.IntVar(&buildAndroidAPI, "androidapi", minAndroidAPI, "")
- 
- 	cmd.Flag.BoolVar(&buildA, "a", false, "")
 --- a/cmd/fyne/internal/mobile/build_iosapp.go
 +++ b/cmd/fyne/internal/mobile/build_iosapp.go
-@@ -127,0 +128,4 @@
-+	}
-+
+@@ -136,7 +136,10 @@
+ 		"-allowProvisioningUpdates",
+ 		"DEVELOPMENT_TEAM=" + teamID,
+ 	}
 +	if keychain := os.Getenv("MUSICALC_IOS_SIGNING_KEYCHAIN"); keychain != "" {
 +		cmdStrings = append(cmdStrings, fmt.Sprintf("OTHER_CODE_SIGN_FLAGS=%s --keychain %q", os.Getenv("OTHER_CODE_SIGN_FLAGS"), keychain))
-@@ -526,12 +530,12 @@
-         GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-         GCC_WARN_UNUSED_FUNCTION = YES;
-         GCC_WARN_UNUSED_VARIABLE = YES;
--        IPHONEOS_DEPLOYMENT_TARGET = 9.0;
-+        IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-         MTL_ENABLE_DEBUG_INFO = {{if .Debug}}YES{{else}}NO{{end}};
++	}
+ 
+ 	cmd = exec.Command("xcrun", cmdStrings...)
+ 	if err := runCmd(cmd); err != nil {
+ 		return nil, err
+@@ -568,7 +571,7 @@
          PRODUCT_BUNDLE_IDENTIFIER = {{.BundleID}};
          PROVISIONING_PROFILE_SPECIFIER = "{{.Profile}}";
          SDKROOT = iphoneos;
@@ -33,18 +22,18 @@
        };
 --- a/cmd/fyne/internal/commands/package-mobile.go
 +++ b/cmd/fyne/internal/commands/package-mobile.go
-@@ -62,7 +62,7 @@
- 
- 	appDir := filepath.Join(p.dir, mobile.AppOutputName(p.os, p.Name, p.release))
- 	return runCmdCaptureOutput("xcrun", "actool", "Images.xcassets", "--compile", appDir, "--platform",
--		"iphoneos", "--target-device", "iphone", "--minimum-deployment-target", "9.0", "--app-icon", "AppIcon",
+@@ -81,7 +81,7 @@
+ 		fmt.Println("Creating icons for", relPath(appDir))
+ 	}
+ 	err = runCmdCaptureOutput("xcrun", "actool", "Images.xcassets", "--compile", appDir, "--platform",
+-		"iphoneos", "--target-device", "iphone", "--minimum-deployment-target", "13.0", "--app-icon", "AppIcon",
 +		"iphoneos", "--target-device", "iphone", "--minimum-deployment-target", "15.0", "--app-icon", "AppIcon",
  		"--output-format", "human-readable-text", "--output-partial-info-plist", "/dev/null")
- }
- 
+ 	if err != nil {
+ 		return err
 --- a/cmd/fyne/internal/commands/release.go
 +++ b/cmd/fyne/internal/commands/release.go
-@@ -205,7 +205,7 @@
+@@ -206,7 +206,7 @@
  const fileEntitlementsPlist = "entitlements.plist"
  
  func (r *Releaser) packageIOSRelease() error {
@@ -53,7 +42,7 @@
  	if err != nil {
  		return errors.New("failed to determine team ID")
  	}
-@@ -219,17 +219,13 @@
+@@ -223,20 +223,16 @@
  		return err
  	}
  
@@ -66,6 +55,9 @@
 -	}
 -	defer cleanup()
 -
+ 	if r.verbose {
+ 		fmt.Println("Codesigning", relPath(payloadAppDir))
+ 	}
 -	cmd := exec.Command("codesign", "-f", "-vv", "-s", r.certificate, "--entitlements",
 -		fileEntitlementsPlist, "Payload/"+appName+"/")
 +	// Preserve the concrete distribution entitlements produced by Xcode.
@@ -80,15 +72,21 @@
  		return errors.New("unable to codesign application bundle")
 --- a/cmd/fyne/internal/commands/package.go
 +++ b/cmd/fyne/internal/commands/package.go
-@@ -23,2 +22,0 @@
+@@ -20,8 +20,6 @@
+ 	"golang.org/x/mod/module"
+ 	"golang.org/x/mod/semver"
+ 
 -	"fyne.io/fyne/v2"
 -
-@@ -210,7 +208,7 @@
- 	if pkgUtil.IsMobile(p.os) { // we don't use the normal build command for mobile so inject before gomobile...
+ 	"fyne.io/tools/cmd/fyne/internal/goos"
+ 	"fyne.io/tools/cmd/fyne/internal/metadata"
+ 	"fyne.io/tools/cmd/fyne/internal/util"
+@@ -221,7 +219,7 @@
+ 	case pkgUtil.IsMobile(p.os): // we don't use the normal build command for mobile so inject before gomobile...
  		close, err := injectMetadataIfPossible(p.dir, p.appData, createMetadataInitFile)
  		if err != nil {
 -			fyne.LogError("Failed to inject metadata init file, omitting metadata", err)
 +			return fmt.Errorf("failed to inject mobile metadata: %w", err)
  		} else if close != nil {
- 			defer close()
- 		}
+ 			if p.verbose {
+ 				fmt.Println("Injecting metadata file", filepath.Join(relDir(p.dir), metadataInitFileName),

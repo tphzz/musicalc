@@ -18,7 +18,18 @@ class BundleTests(unittest.TestCase):
     def setUp(self):
         self.info = {"CFBundleIdentifier":"com.musicalc", "CFBundleShortVersionString":"0.9.0",
                      "CFBundleVersion":"1", "UIDeviceFamily":[1], "MinimumOSVersion":"15.0",
-                     "DTSDKName":"iphoneos26.0"}
+                     "DTSDKName":"iphoneos26.0",
+                     "UIApplicationSceneManifest": {
+                         "UIApplicationSupportsMultipleScenes": False,
+                         "UISceneConfigurations": {
+                             "UIWindowSceneSessionRoleApplication": [
+                                 {
+                                     "UISceneConfigurationName": "Default Configuration",
+                                     "UISceneDelegateClassName": "GoAppSceneDelegate",
+                                 }
+                             ]
+                         },
+                     }}
         self.ent = {"application-identifier":"ABCDEFGHIJ.com.musicalc",
                     "get-task-allow":False, "beta-reports-active":True,
                     "com.apple.developer.team-identifier":"ABCDEFGHIJ"}
@@ -61,6 +72,25 @@ class BundleTests(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(ValueError):
                 self.verify()
             self.info[key]=original
+
+    def test_missing_or_wrong_scene_manifest_is_rejected(self):
+        for value in (
+            None,
+            True,
+            {},
+            {"UISceneConfigurations": []},
+            {"UISceneConfigurations": {}},
+            {"UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": ["GoAppSceneDelegate"]}},
+            {"UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": [{"UISceneDelegateClassName": "OtherDelegate"}]}},
+        ):
+            original = self.info["UIApplicationSceneManifest"]
+            if value is None:
+                self.info.pop("UIApplicationSceneManifest")
+            else:
+                self.info["UIApplicationSceneManifest"] = value
+            with self.subTest(manifest=value), self.assertRaisesRegex(ValueError, "GoAppSceneDelegate"):
+                self.verify()
+            self.info["UIApplicationSceneManifest"] = original
 
     def test_development_wildcard_and_expired_profiles_are_rejected(self):
         for key,value in (("get-task-allow",True),("beta-reports-active",False),

@@ -350,9 +350,10 @@ eligible App Store Connect users. Builds expire after 90 days.
 
 ## Packaging compatibility and privacy
 
-The pinned Fyne 1.7.3 source is copied into a temporary build directory and patched
-for consistent iOS 15 deployment targets, iPhone device family, and preservation
-of Xcode's concrete distribution entitlements. The module cache is never edited.
+The pinned Fyne 1.7.5 source is copied into a temporary build directory and patched
+for a consistent iOS 15 asset-catalog target, iPhone-only device family, explicit
+signing keychain selection, and preservation of Xcode's concrete distribution
+entitlements. The module cache is never edited.
 The metadata-injection patch returns an error on failure and removes the import
 that became unused when replacing the upstream logging call.
 
