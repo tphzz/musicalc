@@ -9,13 +9,46 @@ This project is heavily inspired by [MusicMath](https://dev.laurentcolson.com/mu
 <table style="width: 100%;" border="0">
   <tr>
     <td>
-      <img width="450" height="682" alt="image" src="https://github.com/user-attachments/assets/8b6ecfaf-d865-4699-9926-d56f9806eb15" />
+      <img width="450" height="650" alt="01_timecode_calculator" src="https://github.com/user-attachments/assets/f8dff9a7-9cdb-42dd-94b5-668528119ac3" />
     </td>
     <td>
-      <img width="450" height="679" alt="image" src="https://github.com/user-attachments/assets/0f95847c-aa18-463b-a47b-81f80bf3f957" />
+      <img width="450" height="650" alt="02_tempo_to_delay" src="https://github.com/user-attachments/assets/fab44f39-319d-4e97-b835-058a48d3f81d" />
     </td>
     <td>
-      <img width="450" height="679" alt="image" src="https://github.com/user-attachments/assets/2db75878-294e-425c-9ef3-1086adba30a7" />
+      <img width="450" height="650" alt="03_tempo_change" src="https://github.com/user-attachments/assets/e4c8201f-2af2-4210-b9cc-9af2f0286455" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img width="450" height="650" alt="3_1_rule_01" src="https://github.com/user-attachments/assets/3f326566-2381-4239-b9d9-6818282597c8" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="3_1_rule_02" src="https://github.com/user-attachments/assets/0b13d5fe-f674-4a44-ba52-e6daf9e0828c" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="04_tap_tempo" src="https://github.com/user-attachments/assets/662f9a73-ce46-40f9-b3e8-0cbd7258a857" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img width="450" height="650" alt="05_note_to_frequency" src="https://github.com/user-attachments/assets/f09e3c90-5337-499f-83f0-73eb401f447a" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="06_frequency_to_note" src="https://github.com/user-attachments/assets/6f29151a-0733-462d-bab1-5b6e6733af26" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="07_alignment_delay" src="https://github.com/user-attachments/assets/036cf94c-23d0-4c06-9db2-3dd78fda8b1c" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img width="450" height="650" alt="08_two_mic_sum" src="https://github.com/user-attachments/assets/7d9b9842-e080-49d8-a340-5cb1b71a4c04" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="09_sample_length" src="https://github.com/user-attachments/assets/4cf1617a-1384-4c4f-b431-8651b30b0693" />
+    </td>
+    <td>
+      <img width="450" height="650" alt="10_help" src="https://github.com/user-attachments/assets/74663c98-695a-47ea-b8fa-97ebc3a00c8a" />
     </td>
   </tr>
 </table>
