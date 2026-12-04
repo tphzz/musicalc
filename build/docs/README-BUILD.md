@@ -250,7 +250,7 @@ access to another user's private profile.
 The workflow installs the pinned Fyne packaging CLI. For manual packaging use:
 
 ~~~powershell
-go install fyne.io/tools/cmd/fyne@v1.7.3
+go install fyne.io/tools/cmd/fyne@v1.7.5
 ~~~
 
 ### NDK compiler fails inside another user's profile
@@ -323,4 +323,4 @@ reported APK filename with `adb install -r` for device installation.
 
 - Go 1.26.2 or later
 - Zig 0.17.0 (recommended) or 0.16.0 for Windows x64/ARM64 Cgo builds; native GCC/development libraries for Linux
-- Fyne v2.8.2
+- Fyne v2.8.3

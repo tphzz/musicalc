@@ -3,15 +3,15 @@ module musicalc
 go 1.26.2
 
 require (
-	golang.org/x/text v0.43.0
-	github.com/nicksnyder/go-i18n/v2 v2.7.0
-	fyne.io/fyne/v2 v2.8.2
+	fyne.io/fyne/v2 v2.8.3
 	github.com/chinenual/go-scala v1.2.0
 	github.com/faiface/beep v1.1.0
+	github.com/nicksnyder/go-i18n/v2 v2.7.0
 	github.com/rymdport/portal v0.4.2
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef
 	golang.org/x/image v0.47.0
 	golang.org/x/sys v0.49.0
+	golang.org/x/text v0.43.0
 )
 
 require (
