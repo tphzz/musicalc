@@ -323,4 +323,4 @@ reported APK filename with `adb install -r` for device installation.
 
 - Go 1.26.2 or later
 - Zig 0.17.0 (recommended) or 0.16.0 for Windows x64/ARM64 Cgo builds; native GCC/development libraries for Linux
-- Fyne v2.8.3
+- Fyne v2.8.4

@@ -172,7 +172,7 @@ The same pages as the app's built-in help: what each calculator does, how it wor
 
 - Go 1.26.2 or later
 - Zig 0.17.0 (recommended) or 0.16.0 for Windows x64/ARM64 Cgo builds; GCC/development libraries for Linux
-- Fyne v2.8.3
+- Fyne v2.8.4
 - For Android: Android SDK with NDK and the Fyne CLI (see the build instructions)
 
 ## License
